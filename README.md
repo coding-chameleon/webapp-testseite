@@ -8,9 +8,9 @@ Statische WebApp für den Unterricht. Sie läuft ohne Server, ohne Datenbank und
 - **Kapitelübersicht links**: alle Themen und Seiten, mit Bearbeitungsstand (○ / % / ✓)
 - **Eingaben** (Textfelder, Auswahllisten, Einfach-/Mehrfachauswahl, Freitext), optional mit **„Antworten prüfen“**
 - **Automatische Speicherung** im Browser des Schülers (`localStorage`), Wiederherstellung beim nächsten Öffnen
-- **„Ergebnisse als PDF speichern“** am Ende jeder Seite (Druckdialog → „Als PDF speichern“), mit Name, Klasse und Datum im Kopf
+- **„Ergebnisse als PDF speichern“** am Ende jeder Seite (Druckdialog → „Als PDF speichern“), mit Thema, Seite und Datum im Kopf
 - **Sicherung als Datei** (⬇ Sicherung / ⬆ Laden), falls der Browser am Schul-PC beim Abmelden geleert wird
-- **Speichertest** auf der Startseite (Anzahl Besuche, letzter Besuch, gespeicherter Name)
+- **Speichertest** auf der Startseite (Anzahl Besuche, letzter Besuch)
 
 ## GitHub Pages einschalten
 
@@ -54,4 +54,4 @@ Jedes Eingabefeld braucht ein eindeutiges `name`-Attribut – darüber wird gesp
 
 ## Datenschutz
 
-Alle Eingaben bleiben ausschließlich im Browser des jeweiligen Geräts. Es werden keine Daten an einen Server übertragen; es gibt keine Cookies, kein Tracking und keine externen Schriften oder Bibliotheken.
+Es werden **keine personenbezogenen Angaben** wie Name oder Klasse abgefragt oder gespeichert. Alle Eingaben bleiben ausschließlich im Browser des jeweiligen Geräts. Es werden keine Daten an einen Server übertragen; es gibt keine Cookies, kein Tracking und keine externen Schriften oder Bibliotheken.

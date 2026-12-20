@@ -87,6 +87,9 @@
   var thema = KURS.themen.filter(function (t) { return t.id === THEMA_ID; })[0];
   var seite = thema ? thema.seiten.filter(function (p) { return p.id === SEITE_ID; })[0] : null;
 
+  // Name/Klasse werden nicht erfasst – Reste aus der ersten Testversion entfernen
+  speicher.del('profil');
+
   // Besuche zählen (für den Speichertest) – vorherigen Stand merken
   var besucheVorher = speicher.get('besuche', null);
   if (!sessionStorage.getItem('infoapp-sitzung')) {
@@ -102,7 +105,6 @@
 
   // ---------------------------------------------------------------- Layout
   function sidebarHTML() {
-    var profil = speicher.get('profil', { name: '', klasse: '' });
     var h = '';
     h += '<a class="marke" href="' + ROOT + 'index.html"><span class="marke-icon">💻</span><span><strong>' + esc(KURS.titel) + '</strong><small>' + esc(KURS.untertitel || '') + '</small></span></a>';
     h += '<nav class="kapitel" aria-label="Kapitelübersicht"><h2>Kapitelübersicht</h2>';
@@ -123,10 +125,6 @@
       h += '</details>';
     });
     h += '</nav>';
-
-    h += '<section class="seitenbox profil"><h2>Deine Angaben</h2>' +
-      '<label>Name<input type="text" id="profil-name" autocomplete="name" value="' + esc(profil.name) + '" placeholder="Vor- und Nachname"></label>' +
-      '<label>Klasse<input type="text" id="profil-klasse" value="' + esc(profil.klasse) + '" placeholder="z. B. WK1a"></label></section>';
 
     h += '<section class="seitenbox sicherung"><h2>Speicherung</h2>' +
       (speicher.ok
@@ -153,17 +151,6 @@
     $('.menu-knopf').addEventListener('click', function () { body.classList.toggle('nav-offen'); });
     $('.abdunkeln').addEventListener('click', function () { body.classList.remove('nav-offen'); });
 
-    // Profil speichern
-    ['name', 'klasse'].forEach(function (f) {
-      $('#profil-' + f).addEventListener('input', function () {
-        var p = speicher.get('profil', { name: '', klasse: '' });
-        p[f] = this.value;
-        speicher.set('profil', p);
-        aktualisiereDruckkopf();
-        zeigeStatus();
-      });
-    });
-
     $('#export').addEventListener('click', exportiere);
     $('#import').addEventListener('change', importiere);
   }
@@ -173,10 +160,8 @@
     var daten = { app: 'infoapp', version: 1, erstellt: new Date().toISOString(), daten: speicher.alle() };
     var blob = new Blob([JSON.stringify(daten, null, 2)], { type: 'application/json' });
     var a = document.createElement('a');
-    var profil = speicher.get('profil', {});
-    var name = (profil.name || 'sicherung').replace(/[^\wäöüÄÖÜß-]+/g, '_');
     a.href = URL.createObjectURL(blob);
-    a.download = 'informatik_' + name + '_' + new Date().toISOString().slice(0, 10) + '.json';
+    a.download = 'informatik_sicherung_' + new Date().toISOString().slice(0, 10) + '.json';
     document.body.appendChild(a);
     a.click();
     setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
@@ -416,11 +401,9 @@
   function aktualisiereDruckkopf() {
     var kopf = $('.druckkopf');
     if (!kopf || !thema) return;
-    var p = speicher.get('profil', { name: '', klasse: '' });
     kopf.innerHTML =
       '<div><strong>' + esc(KURS.titel) + ' · ' + esc(thema.titel) + '</strong><br>' + esc(seite.titel) + '</div>' +
-      '<div class="rechts">Name: <strong>' + (esc(p.name) || '________________') + '</strong><br>' +
-      'Klasse: ' + (esc(p.klasse) || '______') + ' · Datum: ' + new Date().toLocaleDateString('de-DE') + '</div>';
+      '<div class="rechts">Datum: ' + new Date().toLocaleDateString('de-DE') + '</div>';
   }
   function bereiteDruckVor() {
     aktualisiereDruckkopf();
@@ -446,13 +429,6 @@
     });
   }
   function drucke() {
-    var p = speicher.get('profil', { name: '' });
-    if (!String(p.name || '').trim()) {
-      alert('Bitte trage zuerst links unter „Deine Angaben“ deinen Namen ein – er erscheint dann auf dem PDF.');
-      body.classList.add('nav-offen');
-      $('#profil-name').focus();
-      return;
-    }
     bereiteDruckVor();
     window.print();
   }
@@ -484,7 +460,6 @@
     var test = $('#speichertest');
     if (test) {
       var b = speicher.get('besuche', null);
-      var p = speicher.get('profil', {});
       var anzahlSeiten = Object.keys(speicher.alle()).filter(function (k) { return k.indexOf('seite:') === 0; }).length;
       test.innerHTML = speicher.ok
         ? '<table class="testtabelle">' +
@@ -492,7 +467,6 @@
             '<tr><th>Erster Besuch</th><td>' + datumZeit(b && b.erster) + '</td></tr>' +
             '<tr><th>Vorheriger Besuch</th><td>' + (b && b.vorletzter ? datumZeit(b.vorletzter) : '– (heute zum ersten Mal hier)') + '</td></tr>' +
             '<tr><th>Anzahl Besuche</th><td><strong>' + (b ? b.anzahl : 1) + '</strong></td></tr>' +
-            '<tr><th>Gespeicherter Name</th><td>' + (esc(p.name) || '–') + '</td></tr>' +
             '<tr><th>Seiten mit Eingaben</th><td>' + anzahlSeiten + '</td></tr>' +
           '</table>'
         : '<p class="hinweis warn">⚠ In diesem Browser kann nichts gespeichert werden (z. B. privates Fenster oder gesperrt durch Richtlinie). Nutze dann „⬇ Sicherung“, um deine Daten als Datei zu sichern.</p>';
