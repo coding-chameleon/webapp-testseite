@@ -1,1 +1,57 @@
-# webapp-testseite
+# webapp-testseite – Digitale Lernumgebung Informatik
+
+Statische WebApp für den Unterricht. Sie läuft ohne Server, ohne Datenbank und ohne Anmeldung direkt über **GitHub Pages**.
+
+## Funktionen
+
+- **Startseite mit Kacheln**: ein Thema = eine Kachel, mit Fortschrittsbalken
+- **Kapitelübersicht links**: alle Themen und Seiten, mit Bearbeitungsstand (○ / % / ✓)
+- **Eingaben** (Textfelder, Auswahllisten, Einfach-/Mehrfachauswahl, Freitext), optional mit **„Antworten prüfen“**
+- **Automatische Speicherung** im Browser des Schülers (`localStorage`), Wiederherstellung beim nächsten Öffnen
+- **„Ergebnisse als PDF speichern“** am Ende jeder Seite (Druckdialog → „Als PDF speichern“), mit Name, Klasse und Datum im Kopf
+- **Sicherung als Datei** (⬇ Sicherung / ⬆ Laden), falls der Browser am Schul-PC beim Abmelden geleert wird
+- **Speichertest** auf der Startseite (Anzahl Besuche, letzter Besuch, gespeicherter Name)
+
+## GitHub Pages einschalten
+
+1. Im Repository auf **Settings → Pages** gehen.
+2. Unter *Build and deployment*: Source **Deploy from a branch**, Branch **main**, Ordner **/ (root)** → **Save**.
+3. Nach ca. 1 Minute ist die Seite erreichbar unter **https://coding-chameleon.github.io/webapp-testseite/**.
+
+## Aufbau
+
+```
+index.html                       Startseite (Kacheln + Speichertest)
+assets/kurs.js                   ← HIER Themen und Seiten eintragen
+assets/app.js                    gemeinsame Logik (muss normalerweise nicht geändert werden)
+assets/style.css                 Design
+themen/excel-einstieg/seite1.html
+themen/excel-einstieg/seite2.html
+```
+
+## Neue Seite / neues Thema anlegen
+
+1. Eine bestehende Seite kopieren, z. B. `themen/excel-einstieg/seite2.html` → `themen/mein-thema/seite1.html`.
+2. Im `<body>`-Tag `data-thema` und `data-seite` anpassen.
+3. In `assets/kurs.js` das Thema bzw. die Seite mit denselben IDs eintragen.
+
+### Bausteine für Eingaben
+
+Jedes Eingabefeld braucht ein eindeutiges `name`-Attribut – darüber wird gespeichert.
+
+| Baustein | Beispiel |
+|---|---|
+| Textfeld mit Lösung | `<input type="text" name="a1" data-loesung="B2">` |
+| Mehrere richtige Lösungen | `data-loesung="=B2*C2\|=C2*B2"` |
+| Zahl (Komma/Punkt egal) | `data-typ="zahl" data-loesung="22,50"` |
+| Excel-Formel (Groß-/Kleinschreibung & Leerzeichen egal) | `data-typ="formel" data-loesung="=SUMME(D2:D4)"` |
+| Auswahlliste | `<select name="a2" data-loesung="namenfeld">…</select>` |
+| Einfach-/Mehrfachauswahl | in `<div class="auswahl">`, jede Option mit `data-richtig="true"` bzw. `"false"` |
+| Freitext (ohne Prüfung) | `<textarea name="a4"></textarea>` |
+| Prüfen-Knopf | `<button type="button" class="knopf" data-pruefen>Antworten prüfen</button>` innerhalb von `<section class="aufgabe">` |
+
+> Hinweis: Die Lösungen stehen im Quelltext der Seite. Für Übungen ist das in Ordnung, für bewertete Leistungen nicht geeignet.
+
+## Datenschutz
+
+Alle Eingaben bleiben ausschließlich im Browser des jeweiligen Geräts. Es werden keine Daten an einen Server übertragen; es gibt keine Cookies, kein Tracking und keine externen Schriften oder Bibliotheken.

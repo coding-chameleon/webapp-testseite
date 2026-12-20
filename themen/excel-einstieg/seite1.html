@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Die Excel-Oberfläche</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>">
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<!-- data-thema / data-seite müssen zu den IDs in assets/kurs.js passen -->
+<body data-root="../../" data-thema="excel-einstieg" data-seite="oberflaeche">
+  <main>
+    <p class="kicker">Einstieg in Excel · Seite 1</p>
+    <h1>Die Excel-Oberfläche</h1>
+
+    <div class="lernziele">
+      <h2>🎯 Das lernst du auf dieser Seite</h2>
+      <ul>
+        <li>Du kannst die wichtigsten Bereiche des Excel-Fensters benennen.</li>
+        <li>Du kannst Zellen und Zellbereiche mit ihrer Adresse angeben.</li>
+      </ul>
+    </div>
+
+    <p>Microsoft Excel ist ein <strong>Tabellenkalkulationsprogramm</strong>. Im Ausbildungsbetrieb wird es z. B.
+      für Angebotsvergleiche, Umsatzlisten, Kalkulationen oder Lagerbestände genutzt.
+      Ein Excel-Arbeitsblatt besteht aus <strong>Spalten</strong> (A, B, C, …) und <strong>Zeilen</strong> (1, 2, 3, …).
+      Wo sich eine Spalte und eine Zeile kreuzen, liegt eine <strong>Zelle</strong>. Jede Zelle hat eine eindeutige
+      <strong>Zelladresse</strong>, z. B. <code>B3</code> = Spalte B, Zeile 3.</p>
+
+    <!-- Nachbau eines Excel-Fensters -->
+    <div class="excel" aria-label="Schematische Darstellung des Excel-Fensters">
+      <div class="titelleiste">Mappe1 – Excel</div>
+      <div class="menueband"><span class="marker">1</span>
+        <span>Datei</span><span class="aktiv">Start</span><span>Einfügen</span><span>Seitenlayout</span><span>Formeln</span><span>Daten</span>
+      </div>
+      <div class="leiste">
+        <span class="marker">2</span><span class="namenfeld">B3</span>
+        <span class="fx">fx</span>
+        <span class="bearbeitung">=B1+B2</span><span class="marker">3</span>
+      </div>
+      <table>
+        <thead><tr><th></th><th>A</th><th>B</th><th><span class="marker">4</span> C</th><th>D</th><th>E</th></tr></thead>
+        <tbody>
+          <tr><th>1</th><td class="text">Januar</td><td>1.200</td><td></td><td></td><td></td></tr>
+          <tr><th>2</th><td class="text">Februar</td><td>950</td><td></td><td></td><td></td></tr>
+          <tr><th><span class="marker">5</span>3</th><td class="text">Summe</td><td class="aktiv">2.150 <span class="marker">6</span></td><td></td><td></td><td></td></tr>
+          <tr><th>4</th><td></td><td></td><td></td><td></td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <section class="aufgabe">
+      <h2><span class="aufgabe-nr">Aufgabe 1</span> Bereiche des Excel-Fensters</h2>
+      <p>Ordne den Nummern im Bild oben die richtigen Begriffe zu.</p>
+      <div class="zuordnung">
+        <span class="marker">1</span>
+        <select name="a1_1" data-loesung="menueband">
+          <option value="">– bitte wählen –</option>
+          <option value="menueband">Menüband</option><option value="namenfeld">Namenfeld</option>
+          <option value="bearbeitungsleiste">Bearbeitungsleiste</option><option value="spaltenkopf">Spaltenkopf</option>
+          <option value="zeilenkopf">Zeilenkopf</option><option value="aktive-zelle">Aktive Zelle</option>
+          <option value="register">Tabellenregister</option>
+        </select>
+        <span class="marker">2</span>
+        <select name="a1_2" data-loesung="namenfeld">
+          <option value="">– bitte wählen –</option>
+          <option value="menueband">Menüband</option><option value="namenfeld">Namenfeld</option>
+          <option value="bearbeitungsleiste">Bearbeitungsleiste</option><option value="spaltenkopf">Spaltenkopf</option>
+          <option value="zeilenkopf">Zeilenkopf</option><option value="aktive-zelle">Aktive Zelle</option>
+          <option value="register">Tabellenregister</option>
+        </select>
+        <span class="marker">3</span>
+        <select name="a1_3" data-loesung="bearbeitungsleiste">
+          <option value="">– bitte wählen –</option>
+          <option value="menueband">Menüband</option><option value="namenfeld">Namenfeld</option>
+          <option value="bearbeitungsleiste">Bearbeitungsleiste</option><option value="spaltenkopf">Spaltenkopf</option>
+          <option value="zeilenkopf">Zeilenkopf</option><option value="aktive-zelle">Aktive Zelle</option>
+          <option value="register">Tabellenregister</option>
+        </select>
+        <span class="marker">4</span>
+        <select name="a1_4" data-loesung="spaltenkopf">
+          <option value="">– bitte wählen –</option>
+          <option value="menueband">Menüband</option><option value="namenfeld">Namenfeld</option>
+          <option value="bearbeitungsleiste">Bearbeitungsleiste</option><option value="spaltenkopf">Spaltenkopf</option>
+          <option value="zeilenkopf">Zeilenkopf</option><option value="aktive-zelle">Aktive Zelle</option>
+          <option value="register">Tabellenregister</option>
+        </select>
+        <span class="marker">5</span>
+        <select name="a1_5" data-loesung="zeilenkopf">
+          <option value="">– bitte wählen –</option>
+          <option value="menueband">Menüband</option><option value="namenfeld">Namenfeld</option>
+          <option value="bearbeitungsleiste">Bearbeitungsleiste</option><option value="spaltenkopf">Spaltenkopf</option>
+          <option value="zeilenkopf">Zeilenkopf</option><option value="aktive-zelle">Aktive Zelle</option>
+          <option value="register">Tabellenregister</option>
+        </select>
+        <span class="marker">6</span>
+        <select name="a1_6" data-loesung="aktive-zelle">
+          <option value="">– bitte wählen –</option>
+          <option value="menueband">Menüband</option><option value="namenfeld">Namenfeld</option>
+          <option value="bearbeitungsleiste">Bearbeitungsleiste</option><option value="spaltenkopf">Spaltenkopf</option>
+          <option value="zeilenkopf">Zeilenkopf</option><option value="aktive-zelle">Aktive Zelle</option>
+          <option value="register">Tabellenregister</option>
+        </select>
+      </div>
+      <button type="button" class="knopf" data-pruefen>Antworten prüfen</button>
+    </section>
+
+    <section class="aufgabe luecken">
+      <h2><span class="aufgabe-nr">Aufgabe 2</span> Zelladressen</h2>
+      <p>Ein <strong>Zellbereich</strong> wird mit Doppelpunkt geschrieben: <code>A1:B3</code> bedeutet „von A1 bis B3“.</p>
+      <p>a) Die Zelle in Spalte D und Zeile 7 hat die Adresse
+        <input type="text" class="kurz mono" name="a2_a" data-loesung="D7" autocomplete="off">.</p>
+      <p>b) Im Bild oben steht der Wert „950“ in Zelle
+        <input type="text" class="kurz mono" name="a2_b" data-loesung="B2" autocomplete="off">.</p>
+      <p>c) Der Bereich von B2 bis E2 wird geschrieben als
+        <input type="text" class="kurz mono" name="a2_c" data-loesung="B2:E2" autocomplete="off">.</p>
+      <p>d) Wie viele Zellen umfasst der Bereich <code>A1:C4</code>?
+        <input type="text" class="kurz" name="a2_d" data-loesung="12" data-typ="zahl" inputmode="numeric" autocomplete="off"> Zellen</p>
+      <button type="button" class="knopf" data-pruefen>Antworten prüfen</button>
+    </section>
+
+    <section class="aufgabe">
+      <h2><span class="aufgabe-nr">Aufgabe 3</span> Was zeigt die Bearbeitungsleiste?</h2>
+      <div class="auswahl">
+        <p>Im Bild ist Zelle B3 ausgewählt. In der Zelle steht 2.150, in der Bearbeitungsleiste <code>=B1+B2</code>. Was bedeutet das?</p>
+        <label><input type="radio" name="a3" value="a" data-richtig="false"> In Zelle B3 steht der Text „=B1+B2“.</label>
+        <label><input type="radio" name="a3" value="b" data-richtig="true"> In Zelle B3 steht eine Formel – die Zelle zeigt deren Ergebnis an.</label>
+        <label><input type="radio" name="a3" value="c" data-richtig="false"> Die Bearbeitungsleiste zeigt immer den Inhalt von Zelle A1.</label>
+        <label><input type="radio" name="a3" value="d" data-richtig="false"> Excel hat einen Fehler gemacht.</label>
+      </div>
+      <button type="button" class="knopf" data-pruefen>Antwort prüfen</button>
+    </section>
+
+    <section class="aufgabe">
+      <h2><span class="aufgabe-nr">Aufgabe 4</span> Excel im Ausbildungsbetrieb</h2>
+      <p>Beschreibe zwei Situationen aus deinem Ausbildungsbetrieb, in denen Excel eingesetzt wird oder eingesetzt werden könnte.</p>
+      <textarea name="a4" placeholder="Situation 1: …&#10;Situation 2: …"></textarea>
+    </section>
+  </main>
+
+  <script src="../../assets/kurs.js"></script>
+  <script src="../../assets/app.js"></script>
+</body>
+</html>

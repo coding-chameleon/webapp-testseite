@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Erste Formeln</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>">
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body data-root="../../" data-thema="excel-einstieg" data-seite="formeln">
+  <main>
+    <p class="kicker">Einstieg in Excel · Seite 2</p>
+    <h1>Erste Formeln</h1>
+
+    <div class="lernziele">
+      <h2>🎯 Das lernst du auf dieser Seite</h2>
+      <ul>
+        <li>Du kannst einfache Formeln mit Zellbezügen aufstellen.</li>
+        <li>Du kannst die Funktion <code>SUMME</code> anwenden.</li>
+        <li>Du kannst begründen, warum man in Formeln Zellbezüge statt fester Zahlen verwendet.</li>
+      </ul>
+    </div>
+
+    <div class="merke">
+      <h2>💡 Merke</h2>
+      <p style="margin:0">Jede Formel beginnt mit einem <strong>Gleichheitszeichen</strong> <code>=</code>.
+        Statt Zahlen verwendet man <strong>Zellbezüge</strong>: <code>=B2*C2</code> rechnet „Inhalt von B2 mal Inhalt von C2“.
+        Ändert sich ein Wert, rechnet Excel automatisch neu.<br>
+        Rechenzeichen: <code>+</code> Plus, <code>-</code> Minus, <code>*</code> Mal, <code>/</code> Geteilt.<br>
+        Für Summen gibt es die Funktion <code>=SUMME(D2:D4)</code>.</p>
+    </div>
+
+    <p><strong>Situation:</strong> Du bist Auszubildende/r bei der <em>Bürowelt Neckar GmbH</em> und sollst eine
+      Bestellung über Büromaterial kalkulieren.</p>
+
+    <section class="aufgabe">
+      <h2><span class="aufgabe-nr">Aufgabe 1</span> Formeln eintragen</h2>
+      <p>Trage in die gelben Zellen die passende <strong>Formel</strong> ein (nicht das Ergebnis!).</p>
+      <div class="excel">
+        <div class="titelleiste">Bestellung.xlsx – Excel</div>
+        <table>
+          <thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead>
+          <tbody>
+            <tr class="kopfzeile"><th>1</th><td>Artikel</td><td>Menge</td><td>Einzelpreis €</td><td>Gesamtpreis €</td></tr>
+            <tr><th>2</th><td class="text">Kopierpapier (500 Bl.)</td><td>5</td><td>4,50</td>
+              <td><input type="text" name="f_d2" data-typ="formel" data-loesung="=B2*C2|=C2*B2" placeholder="=" autocomplete="off" aria-label="Formel für D2"></td></tr>
+            <tr><th>3</th><td class="text">Ordner</td><td>12</td><td>2,30</td>
+              <td><input type="text" name="f_d3" data-typ="formel" data-loesung="=B3*C3|=C3*B3" placeholder="=" autocomplete="off" aria-label="Formel für D3"></td></tr>
+            <tr><th>4</th><td class="text">Kugelschreiber</td><td>20</td><td>0,80</td>
+              <td><input type="text" name="f_d4" data-typ="formel" data-loesung="=B4*C4|=C4*B4" placeholder="=" autocomplete="off" aria-label="Formel für D4"></td></tr>
+            <tr><th>5</th><td class="text"><strong>Summe</strong></td><td></td><td></td>
+              <td><input type="text" name="f_d5" data-typ="formel" data-loesung="=SUMME(D2:D4)|=D2+D3+D4|=SUM(D2:D4)" placeholder="=" autocomplete="off" aria-label="Formel für D5"></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <button type="button" class="knopf" data-pruefen>Formeln prüfen</button>
+    </section>
+
+    <section class="aufgabe luecken">
+      <h2><span class="aufgabe-nr">Aufgabe 2</span> Ergebnisse berechnen</h2>
+      <p>Welche Ergebnisse zeigt Excel in den Zellen an? Rechne selbst (Taschenrechner erlaubt).</p>
+      <p>D2 = <input type="text" class="kurz" name="e_d2" data-typ="zahl" data-loesung="22,50" inputmode="decimal" autocomplete="off"> €
+        &nbsp; D3 = <input type="text" class="kurz" name="e_d3" data-typ="zahl" data-loesung="27,60" inputmode="decimal" autocomplete="off"> €</p>
+      <p>D4 = <input type="text" class="kurz" name="e_d4" data-typ="zahl" data-loesung="16,00" inputmode="decimal" autocomplete="off"> €
+        &nbsp; D5 = <input type="text" class="kurz" name="e_d5" data-typ="zahl" data-loesung="66,10" inputmode="decimal" autocomplete="off"> €</p>
+      <button type="button" class="knopf" data-pruefen>Ergebnisse prüfen</button>
+    </section>
+
+    <section class="aufgabe">
+      <h2><span class="aufgabe-nr">Aufgabe 3</span> Gültige Formeln erkennen</h2>
+      <div class="auswahl">
+        <p>Welche der folgenden Eingaben sind gültige Excel-Formeln? (Mehrere Antworten möglich)</p>
+        <label><input type="checkbox" name="a3" value="a" data-richtig="true"> <code>=A1+B1</code></label>
+        <label><input type="checkbox" name="a3" value="b" data-richtig="false"> <code>A1+B1</code></label>
+        <label><input type="checkbox" name="a3" value="c" data-richtig="true"> <code>=SUMME(A1:A5)</code></label>
+        <label><input type="checkbox" name="a3" value="d" data-richtig="false"> <code>=A1 x B1</code></label>
+        <label><input type="checkbox" name="a3" value="e" data-richtig="true"> <code>=C4/2</code></label>
+      </div>
+      <button type="button" class="knopf" data-pruefen>Antworten prüfen</button>
+    </section>
+
+    <section class="aufgabe">
+      <h2><span class="aufgabe-nr">Aufgabe 4</span> Zellbezug oder feste Zahl?</h2>
+      <p>Dein Kollege schreibt in D2 die Formel <code>=5*4,50</code>. Das Ergebnis ist richtig.
+        Erkläre ihm, warum <code>=B2*C2</code> trotzdem die bessere Lösung ist.</p>
+      <textarea name="a4" placeholder="Deine Erklärung …"></textarea>
+    </section>
+  </main>
+
+  <script src="../../assets/kurs.js"></script>
+  <script src="../../assets/app.js"></script>
+</body>
+</html>
