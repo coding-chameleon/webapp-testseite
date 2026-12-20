@@ -299,6 +299,7 @@ a.kachel:hover { transform: translateY(-3px); box-shadow: 0 8px 22px rgba(0,0,0,
 }
 .testkarte h2 { margin: 0 0 .3rem; font-size: 1.15rem; }
 .testkarte ol { padding-left: 1.3rem; margin: .5rem 0 1rem; }
+.tipp { background: #fffbea; border: 1px solid #f2d675; border-radius: 8px; padding: .6rem .9rem; font-size: .93rem; margin: 0 0 1rem; }
 .testtabelle { border-collapse: collapse; width: 100%; max-width: 560px; font-size: .95rem; }
 .testtabelle th, .testtabelle td { text-align: left; padding: .35rem .6rem; border-bottom: 1px solid var(--linie); }
 .testtabelle th { color: var(--text-leise); font-weight: 500; width: 45%; }
