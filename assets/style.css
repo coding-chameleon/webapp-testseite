@@ -240,6 +240,17 @@ main > h1 { margin: .2rem 0 .8rem; font-size: 2rem; }
 }
 .excel .marker { width: 1.3rem; height: 1.3rem; font-size: .72rem; vertical-align: middle; margin: 0 .15rem; }
 
+/* Download-Kasten */
+.download {
+  display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;
+  background: #fff; border: 1px solid var(--linie); border-left: 5px solid #2b5797;
+  border-radius: var(--radius); padding: 1rem 1.3rem; margin: 1.5rem 0;
+}
+.download-icon { font-size: 1.8rem; }
+.download-text { flex: 1 1 260px; }
+.download-text strong { display: block; }
+.download-text small { color: var(--text-leise); font-size: .88rem; }
+
 /* Seitenfuß */
 .seitenfuss { margin-top: 3rem; }
 .pdf-box {
@@ -311,7 +322,7 @@ a.kachel:hover { transform: translateY(-3px); box-shadow: 0 8px 22px rgba(0,0,0,
   body { background: #fff; font-size: 11pt; }
   .shell { display: block; }
   .kopf, .seitenleiste, .abdunkeln, .seitenfuss, .seiteninfo,
-  [data-pruefen], .rueckmeldung, .keindruck { display: none !important; }
+  [data-pruefen], .rueckmeldung, .download, .keindruck { display: none !important; }
   main { max-width: none; padding: 0; }
   .druckkopf {
     display: flex; justify-content: space-between; gap: 1rem;

@@ -27,6 +27,7 @@ assets/app.js                    gemeinsame Logik (muss normalerweise nicht geä
 assets/style.css                 Design
 themen/excel-einstieg/seite1.html
 themen/excel-einstieg/seite2.html
+themen/excel-einstieg/dateien/     Downloads (z. B. bestellung.xlsx)
 ```
 
 ## Neue Seite / neues Thema anlegen
@@ -34,6 +35,26 @@ themen/excel-einstieg/seite2.html
 1. Eine bestehende Seite kopieren, z. B. `themen/excel-einstieg/seite2.html` → `themen/mein-thema/seite1.html`.
 2. Im `<body>`-Tag `data-thema` und `data-seite` anpassen.
 3. In `assets/kurs.js` das Thema bzw. die Seite mit denselben IDs eintragen.
+
+### Dateien zum Download anbieten (z. B. .xlsx, .sql, .pdf)
+
+1. Datei in einen Ordner `dateien` neben der Seite legen, z. B. `themen/excel-einstieg/dateien/bestellung.xlsx`
+   (auf GitHub: Ordner öffnen → **Add file → Upload files**).
+2. Download-Kasten in die Seite einfügen (Vorlage: `themen/excel-einstieg/seite2.html`):
+
+```html
+<div class="download">
+  <span class="download-icon" aria-hidden="true">📥</span>
+  <div class="download-text">
+    <strong>Übungsdatei: Bestellung.xlsx</strong>
+    <small>Kurze Beschreibung, was die Schüler damit tun sollen.</small>
+  </div>
+  <a class="knopf" href="dateien/bestellung.xlsx" download="Bestellung.xlsx">Herunterladen</a>
+</div>
+```
+
+`download="…"` legt den Dateinamen fest und sorgt dafür, dass z. B. `.sql`-Dateien gespeichert statt im Browser angezeigt werden.
+**Achtung:** Alle Dateien im Repository sind öffentlich abrufbar – keine Lösungen oder Klassenarbeiten hochladen.
 
 ### Bausteine für Eingaben
 
