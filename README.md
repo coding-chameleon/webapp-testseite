@@ -30,6 +30,12 @@ themen/excel-einstieg/seite2.html
 themen/excel-einstieg/dateien/     Downloads (z. B. bestellung.xlsx)
 ```
 
+## Änderungen werden nicht angezeigt?
+
+Browser speichern `style.css`, `kurs.js` und `app.js` zwischen. Damit nach einer Änderung an diesen Dateien sofort die neue Version geladen wird,
+steht in jeder HTML-Datei eine Versionsnummer, z. B. `assets/app.js?v=4`. Nach Änderungen an diesen drei Dateien die Nummer in **allen** HTML-Dateien erhöhen.
+Zum eigenen Testen hilft auch **Strg + F5** (Seite ohne Zwischenspeicher neu laden).
+
 ## Neue Seite / neues Thema anlegen
 
 1. Eine bestehende Seite kopieren, z. B. `themen/excel-einstieg/seite2.html` → `themen/mein-thema/seite1.html`.
