@@ -48,6 +48,12 @@ code { background: #eef1f4; padding: .05em .35em; border-radius: 4px; font-size:
   border-bottom: 1px solid var(--linie);
 }
 .kopf-titel { font-weight: 600; flex: 1; }
+.vorschau-hinweis {
+  background: #c5221f; color: #fff; font-weight: 700; font-size: .8rem; letter-spacing: .04em;
+  padding: .25rem .7rem; border-radius: 99px; text-decoration: none; white-space: nowrap;
+}
+.vorschau-hinweis:hover { filter: brightness(1.1); color: #fff; }
+@media print { .vorschau-hinweis { display: none; } }
 .menu-knopf { display: none; }
 .speicherstatus { font-size: .85rem; color: var(--text-leise); white-space: nowrap; }
 .speicherstatus.ok { color: var(--richtig); }

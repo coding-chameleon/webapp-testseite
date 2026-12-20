@@ -12,11 +12,16 @@ Statische WebApp für den Unterricht. Sie läuft ohne Server, ohne Datenbank und
 - **Sicherung als Datei** (⬇ Sicherung / ⬆ Laden), falls der Browser am Schul-PC beim Abmelden geleert wird
 - **Speichertest** auf der Startseite (Anzahl Besuche, letzter Besuch)
 
-## GitHub Pages einschalten
+## Veröffentlichung: Live-Seite und Vorschau
 
-1. Im Repository auf **Settings → Pages** gehen.
-2. Unter *Build and deployment*: Source **Deploy from a branch**, Branch **main**, Ordner **/ (root)** → **Save**.
-3. Nach ca. 1 Minute ist die Seite erreichbar unter **https://coding-chameleon.github.io/webapp-testseite/**.
+| Zweig | Adresse | Für wen |
+|---|---|---|
+| `main` | **https://coding-chameleon.github.io/webapp-testseite/** | Schüler (live) |
+| `vorschau` | **https://coding-chameleon.github.io/webapp-testseite/vorschau/** | Lehrkraft zum Prüfen |
+
+- Änderungen landen zuerst auf `vorschau`. Die Vorschau zeigt oben ein rotes Schild „VORSCHAU – nicht für Schüler“ und speichert Eingaben getrennt von der Live-Seite.
+- **Freigabe:** Erst danach wird `vorschau` nach `main` übernommen – dann ist die Änderung nach ca. 1 Minute live.
+- Einmalige Einstellung: **Settings → Pages → Source: GitHub Actions**. Den Ablauf steuert `.github/workflows/pages.yml`; den Stand sieht man unter dem Reiter **Actions**..
 
 ## Aufbau
 

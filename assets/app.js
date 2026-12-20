@@ -13,7 +13,9 @@
   'use strict';
 
   var KURS = window.KURS || { titel: 'Kurs', themen: [] };
-  var PREFIX = 'infoapp:v1:';
+  // Vorschau (…/vorschau/…) speichert getrennt von den echten Schülerdaten
+  var VORSCHAU = /\/vorschau\//.test(location.pathname);
+  var PREFIX = VORSCHAU ? 'infoapp-vorschau:v1:' : 'infoapp:v1:';
 
   // ---------------------------------------------------------------- Speicher
   var speicher = {
@@ -92,8 +94,8 @@
 
   // Besuche zählen (für den Speichertest) – vorherigen Stand merken
   var besucheVorher = speicher.get('besuche', null);
-  if (!sessionStorage.getItem('infoapp-sitzung')) {
-    try { sessionStorage.setItem('infoapp-sitzung', '1'); } catch (e) { /* egal */ }
+  if (!sessionStorage.getItem(PREFIX + 'sitzung')) {
+    try { sessionStorage.setItem(PREFIX + 'sitzung', '1'); } catch (e) { /* egal */ }
     var jetzt = new Date().toISOString();
     speicher.set('besuche', {
       erster: besucheVorher ? besucheVorher.erster : jetzt,
@@ -142,6 +144,7 @@
     shell.innerHTML =
       '<header class="kopf"><button type="button" class="menu-knopf" aria-label="Kapitelübersicht öffnen">☰</button>' +
       '<div class="kopf-titel">' + (thema ? esc(thema.titel) : esc(KURS.titel)) + '</div>' +
+      (VORSCHAU ? '<a class="vorschau-hinweis" href="' + ROOT + '../" title="Zur Live-Version">VORSCHAU – nicht für Schüler</a>' : '') +
       '<div class="speicherstatus" id="speicherstatus" aria-live="polite"></div></header>' +
       '<aside class="seitenleiste" id="seitenleiste">' + sidebarHTML() + '</aside>' +
       '<div class="abdunkeln"></div>';

@@ -2,8 +2,19 @@
 
 Testumgebung für die digitalen Unterrichtsseiten (Informatik, kaufmännische Berufsschule, Baden-Württemberg).
 Hier werden neue Inhalte, Aufgabentypen und Funktionen ausprobiert, bevor sie in die echten Unterrichtsseiten übernommen werden.
-Veröffentlicht über GitHub Pages: https://coding-chameleon.github.io/webapp-testseite/ (Branch `main`, Ordner `/`).
-Änderungen direkt auf `main` pushen, keine Pull Requests.
+Veröffentlicht über GitHub Pages per GitHub Actions (`.github/workflows/pages.yml`):
+- `main` → live: https://coding-chameleon.github.io/webapp-testseite/
+- `vorschau` → Vorschau: https://coding-chameleon.github.io/webapp-testseite/vorschau/
+
+## Arbeitsablauf (Vorschau → Freigabe)
+
+1. Änderungen **immer auf den Zweig `vorschau`** pushen, nie direkt auf `main`. Vorher `vorschau` auf den Stand von `main` bringen, falls `main` neuer ist.
+2. Nach dem Push etwa 1–2 Minuten warten, Erfolg über
+   `https://api.github.com/repos/coding-chameleon/webapp-testseite/actions/runs?per_page=3` prüfen
+   und der Lehrkraft den Vorschau-Link nennen.
+3. Erst wenn die Lehrkraft ausdrücklich freigibt („freigeben“), `vorschau` per Fast-Forward nach `main` übernehmen
+   (`git checkout main && git merge --ff-only vorschau && git push origin main`). Keine Pull Requests, außer die Lehrkraft wünscht es.
+4. Die Vorschau speichert Eingaben unter eigenem Präfix (`infoapp-vorschau:v1:`) und zeigt oben ein rotes „VORSCHAU“-Schild.
 
 ## Feste Regeln
 

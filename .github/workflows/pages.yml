@@ -1,0 +1,72 @@
+# Veröffentlicht die Seite über GitHub Pages:
+#   main      →  https://<konto>.github.io/<repo>/            (live, für Schüler)
+#   vorschau  →  https://<konto>.github.io/<repo>/vorschau/   (zum Prüfen vor der Freigabe)
+#
+# Voraussetzung: Settings → Pages → Source = "GitHub Actions".
+# Ein Push auf "vorschau" startet diesen Ablauf auf "main" neu, weil GitHub Pages
+# standardmäßig nur vom Hauptzweig aus veröffentlichen darf.
+name: Seite veröffentlichen
+
+on:
+  push:
+    branches: [main, vorschau]
+  workflow_dispatch:
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  vorschau-ausloesen:
+    if: github.ref == 'refs/heads/vorschau'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - name: Veröffentlichung auf main starten
+        run: gh workflow run pages.yml --ref main --repo "$GITHUB_REPOSITORY"
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+  veroeffentlichen:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Live-Stand (main) holen
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: live
+
+      - name: Vorschau-Stand holen (falls vorhanden)
+        id: vorschau
+        continue-on-error: true
+        uses: actions/checkout@v4
+        with:
+          ref: vorschau
+          path: vorschau-quelle
+
+      - name: Seite zusammenstellen
+        run: |
+          mkdir -p _site
+          rsync -a --exclude .git --exclude .github --exclude CLAUDE.md live/ _site/
+          if [ -d vorschau-quelle/assets ]; then
+            mkdir -p _site/vorschau
+            rsync -a --exclude .git --exclude .github --exclude CLAUDE.md vorschau-quelle/ _site/vorschau/
+          fi
+          touch _site/.nojekyll
+          find _site -maxdepth 2 -type d
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
